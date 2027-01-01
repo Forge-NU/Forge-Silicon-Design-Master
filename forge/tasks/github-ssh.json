@@ -1,0 +1,14 @@
+{
+  "id": "github-ssh",
+  "title": "Set up GitHub access",
+  "area": "any",
+  "requires": [],
+  "description": "Creates an SSH key for GitHub and walks you through adding it to your GitHub account, step by step in a terminal window. Needed once per account, for all projects.",
+  "command": [
+    "forge",
+    "github-ssh"
+  ],
+  "inputs": [],
+  "needs_workspace": false,
+  "interactive": true
+}

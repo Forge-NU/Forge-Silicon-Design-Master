@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+forge/bin/* text eol=lf
+*.tcl text eol=lf
+*.il text eol=lf
+*.svg text eol=lf
+# PDK archives and license files under vendor/pdk: never modify.
+*.tgz binary
+*.pdf binary

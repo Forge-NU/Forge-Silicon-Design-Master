@@ -1,0 +1,14 @@
+{
+  "id": "analog-check",
+  "title": "Check the analog libraries",
+  "area": "analog",
+  "requires": [],
+  "description": "Checks that every library in analog/libs is listed in analog/cds.lib (and the other way round), and that no lock files or simulation results are tracked by Git. Run it before sharing your work.",
+  "command": [
+    "forge",
+    "analog",
+    "check"
+  ],
+  "inputs": [],
+  "needs_workspace": false
+}

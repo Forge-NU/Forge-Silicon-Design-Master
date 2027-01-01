@@ -1,0 +1,38 @@
+{
+  "id": "cosim",
+  "title": "Run a co-simulation bench",
+  "area": "integration",
+  "requires": [
+    "analog",
+    "digital"
+  ],
+  "description": "Simulates digital blocks together with analog netlists (Xcelium with Spectre) using a bench in integration/cosim, in a fresh folder under your workspace's build/.",
+  "command": [
+    "forge",
+    "cosim",
+    "{bench}",
+    "{gui}"
+  ],
+  "inputs": [
+    {
+      "name": "bench",
+      "label": "Bench",
+      "type": "choice",
+      "choices_from": "benches",
+      "required": true,
+      "help": "A bench folder in integration/cosim.",
+      "default": null
+    },
+    {
+      "name": "gui",
+      "label": "Open the waveform viewer",
+      "type": "bool",
+      "flag": "-gui",
+      "default": false,
+      "help": "Opens SimVision so you can look at the waveforms. The task finishes when you close it.",
+      "choices_from": null,
+      "required": false
+    }
+  ],
+  "needs_workspace": true
+}

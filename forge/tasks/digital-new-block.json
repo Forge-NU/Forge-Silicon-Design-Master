@@ -1,0 +1,25 @@
+{
+  "id": "digital-new-block",
+  "title": "Create a new digital block",
+  "area": "digital",
+  "requires": [],
+  "description": "Makes digital/blocks/NAME with starting RTL, a self-checking testbench and timing constraints, and adds it to digital/digital.f. Nothing goes to GitHub until you share your work.",
+  "command": [
+    "forge",
+    "digital",
+    "new-block",
+    "{name}"
+  ],
+  "inputs": [
+    {
+      "name": "name",
+      "label": "Block name",
+      "type": "text",
+      "required": true,
+      "help": "The name of the block's top module: lower-case letters, digits and _, starting with a letter (for example spi_slave). It must be unique in the whole chip.",
+      "choices_from": null,
+      "default": null
+    }
+  ],
+  "needs_workspace": false
+}

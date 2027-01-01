@@ -1,0 +1,26 @@
+{
+  "id": "digital-check",
+  "title": "Check the digital files",
+  "area": "digital",
+  "requires": [],
+  "description": "Checks that digital/digital.f lists every block, that every file the filelists name exists, and that all blocks compile together. Run it before sharing your work.",
+  "command": [
+    "forge",
+    "digital",
+    "check",
+    "{no_compile}"
+  ],
+  "inputs": [
+    {
+      "name": "no_compile",
+      "label": "Skip the compile step (faster)",
+      "type": "bool",
+      "flag": "--no-compile",
+      "default": false,
+      "help": "Only check the file lists. The compile step finds mistakes such as two blocks using the same module name.",
+      "choices_from": null,
+      "required": false
+    }
+  ],
+  "needs_workspace": false
+}

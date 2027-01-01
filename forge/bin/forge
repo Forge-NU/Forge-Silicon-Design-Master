@@ -1,0 +1,144 @@
+#!/usr/bin/env bash
+# forge: the one command for Forge Silicon projects. Run "forge help".
+# Lives in the master checkout (Forge-Silicon-Design-Master); the "forge" on
+# your PATH (~/.local/bin/forge) runs this file. Which project a command is
+# for: --repo PATH / --project NAME before the command, else the checkout or
+# workspace you are in, else your only project (forge/lib/common.sh).
+set -euo pipefail
+_forge_select_args=()
+while [[ $# -gt 0 ]]; do
+    case $1 in
+      --repo|--project)
+        [[ $# -ge 2 ]] || { echo "forge: $1 needs a value" >&2; exit 2; }
+        _forge_select_args=("$1" "$2"); shift 2;;
+      --repo=*|--project=*) _forge_select_args=("${1%%=*}" "${1#*=}"); shift;;
+      *) break;;
+    esac
+done
+unset _FORGE_SELECTED _FORGE_SELECT_REASON   # choose afresh; never inherit a choice
+source "$(dirname -- "$0")/../lib/common.sh"
+libexec=$FORGE_HOME/libexec
+
+usage() {
+    cat <<EOF
+Forge Silicon tools $FORGE_VERSION ($FORGE_MASTER)
+Project: ${FORGE_PROJECT:-(none selected)}${forge_repo:+   Checkout: $forge_repo   Areas: $(forge_areas)}
+
+Once per person:
+  forge install [--no-bootstrap] [--no-desktop]   tools, "forge" command, menu entries
+  forge github-ssh            set up GitHub SSH access (one key, all repos)
+  forge update-tools [--check]   get the newest Forge tools (this master checkout)
+
+Projects:
+  forge catalog [--json]      projects you can join
+  forge join NAME|URL [--dir DIR]   clone a project and set it up for you
+  forge list [--json]         your checkouts and their workspaces
+  forge setup [--workspace DIR] [--no-desktop] [--no-bootstrap]   (re)make your workspace
+  forge new-project NAME [--dir DIR] [--title T] [--analog] [--digital] [--remote URL]
+                              project lead: create a new project repository
+  forge enable analog|digital add an area to the project
+  forge info                  the selected project's settings
+  forge doctor [--run]        check this account, project and tools
+
+Working together (Git, without Git commands):
+  forge sync status [--fetch] [--json]   what changed, what is new on GitHub, open cells
+  forge sync pull             get latest (refuses while an open cell would change)
+  forge sync share -m MSG     share my work: commit, get latest, push
+  forge sync discard LIB/CELL|PATH --yes   throw away my changes
+  forge sync resolve LIB/CELL|PATH --mine|--theirs   settle a conflict
+  forge sync log [-n N] [--json] [LIB/CELL|PATH]   history
+  forge cell list [--json]    who is editing which analog cell
+  forge cell edit LIB/CELL    claim a cell so you can edit it (others see it read-only)
+  forge cell done LIB/CELL [--share -m MSG|--discard]   release it
+  forge cell release LIB/CELL --force --reason TEXT   free a teammate's stale claim
+
+Start tools (in your workspace for the project):
+  forge launch TOOL [ARGS]    virtuoso, simvision, genus, innovus, tempus, lec, xrun, spectre, ...
+  forge launch --detach TOOL [ARGS]   start it in the background (log in the workspace's logs/)
+  forge tools                 the tools this project uses, and whether they can start
+  forge running               tools Forge started for you in this project
+  forge stop PID              stop one of them
+  forge gui                   the Forge Silicon Hub window (also in the Activities menu)
+  forge desktop [--icons] [--remove]   add or remove the menu entries and desktop icons
+  forge eda TOOL [ARGS]       run a tool in the current folder instead of the workspace
+
+Design areas:
+  forge analog share-lib DIR | check | export-netlist LIB CELL [VIEW]
+  forge digital new-block NAME | sim BLOCK | synth BLOCK | check [--no-compile]
+  forge cosim BENCH [xrun args]
+  forge tasks                 the common tasks for this project (as the Hub shows them)
+  forge choices KIND          values for a task input: blocks, benches, analog-libs, analog-cells, workspace-libs
+  forge clear-locks [DIR...]
+
+Choose the project: forge --project NAME COMMAND ...  or  forge --repo PATH COMMAND ...
+Other: forge version
+EOF
+}
+
+cmd=${1:-help}
+[[ $# -gt 0 ]] && shift
+case $cmd in
+  help|-h|--help) usage;;
+  version|--version) echo "$FORGE_VERSION";;
+  list)        exec python3 "$libexec/projects.py" list "$@";;
+  catalog)     exec python3 "$libexec/projects.py" catalog "$@";;
+  join)        exec bash "$libexec/join.sh" "$@";;
+  install)     exec bash "$libexec/install.sh" "$@";;
+  update-tools) exec bash "$libexec/update-tools.sh" "$@";;
+  new-project) exec bash "$libexec/new-project.sh" "$@";;
+  enable)      forge_need_repo; exec bash "$libexec/new-project.sh" --enable "$@";;
+  setup)       forge_need_repo; exec bash "$libexec/setup.sh" "$@";;
+  doctor)      exec bash "$libexec/doctor.sh" "$@";;
+  github-ssh)  exec bash "$libexec/github-ssh.sh" "$@";;
+  gui)         exec bash "$libexec/hub.sh" "$@";;
+  desktop)     exec bash "$libexec/install-desktop.sh" "$@";;
+  clear-locks) exec bash "$libexec/clear-stale-locks.sh" "$@";;
+  eda)         exec bash "$FORGE_HOME/bin/forge-eda" "$@";;
+  sync)        forge_need_repo; FORGE_LOCK_BACKEND=${FORGE_LOCK_BACKEND:-claims} FORGE_KEEP_REMOTE_LOCKS=${FORGE_KEEP_REMOTE_LOCKS:-0} exec python3 "$libexec/gitsync.py" sync "$@";;
+  cell)        forge_need_repo; FORGE_LOCK_BACKEND=${FORGE_LOCK_BACKEND:-claims} FORGE_KEEP_REMOTE_LOCKS=${FORGE_KEEP_REMOTE_LOCKS:-0} exec python3 "$libexec/gitsync.py" cell "$@";;
+  launch)
+    if [[ ${1:-} == --detach || ${1:-} == --gui ]]; then exec bash "$libexec/tools.sh" launch "$@"; fi
+    [[ $# -ge 1 ]] || { echo 'Usage: forge launch [--detach] [--gui] TOOL [ARGS]' >&2; exit 2; }
+    forge_need_workspace
+    cd -- "$FORGE_WORKSPACE"
+    exec bash "$FORGE_HOME/bin/forge-eda" "$@";;
+  tools|running|stop) exec bash "$libexec/tools.sh" "$cmd" "$@";;
+  tasks|choices) exec python3 "$libexec/tasks.py" "$cmd" "$@";;
+  analog)
+    forge_need_area analog
+    sub=${1:-}; [[ $# -gt 0 ]] && shift
+    case $sub in
+      share-lib) exec bash "$libexec/share-analog-lib.sh" "$@";;
+      check) exec bash "$libexec/check-analog-libs.sh" "$@";;
+      export-netlist) exec bash "$libexec/export-analog-netlist.sh" "$@";;
+      *) echo 'Usage: forge analog {share-lib DIR|check|export-netlist LIB CELL [VIEW]}' >&2; exit 2;;
+    esac;;
+  digital)
+    forge_need_area digital
+    sub=${1:-}; [[ $# -gt 0 ]] && shift
+    case $sub in
+      new-block) exec bash "$libexec/new-digital-block.sh" "$@";;
+      sim|synth) exec bash "$libexec/run-digital.sh" "$sub" "$@";;
+      check) exec bash "$libexec/check-digital.sh" "$@";;
+      *) echo 'Usage: forge digital {new-block NAME|sim BLOCK|synth BLOCK|check}' >&2; exit 2;;
+    esac;;
+  cosim)       forge_need_repo; exec bash "$libexec/run-cosim.sh" "$@";;
+  info)
+    cat <<EOF
+forge        $FORGE_VERSION
+master       $FORGE_MASTER
+project      ${FORGE_PROJECT:-(none selected)}
+title        $FORGE_TITLE
+checkout     ${forge_repo:-(none)}
+areas        $(forge_areas)
+workspace    ${FORGE_WORKSPACE:-(none yet; run forge setup)}
+pdk          $FORGE_PDK
+virtuoso     $FORGE_CADENCE_ROOT/$FORGE_VIRTUOSO_RELEASE
+digital      $FORGE_DDI_RELEASE  xcelium $FORGE_XCELIUM_RELEASE  spectre $FORGE_SPECTRE_RELEASE
+needs forge  ${FORGE_MASTER_MIN:-(any version)}
+user config  $FORGE_CONFIG_DIR/config.sh$( [[ -f $FORGE_CONFIG_DIR/config.sh ]] || echo ' (none)')
+local config ${forge_repo:+$forge_repo/config/local.sh}$( [[ -n $forge_repo && -f $forge_repo/config/local.sh ]] || echo ' (none)')
+EOF
+    ;;
+  *) forge_warn "unknown command: $cmd"; usage >&2; exit 2;;
+esac

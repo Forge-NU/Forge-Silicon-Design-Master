@@ -1,0 +1,25 @@
+{
+  "id": "analog-share-lib",
+  "title": "Share a library with the team",
+  "area": "analog",
+  "requires": [],
+  "description": "Moves a Virtuoso library from your private workspace into the project (analog/libs), so Git can track it and your teammates can use it. Close the library's cells in Virtuoso first. Nothing goes to GitHub until you share your work.",
+  "command": [
+    "forge",
+    "analog",
+    "share-lib",
+    "{library}"
+  ],
+  "inputs": [
+    {
+      "name": "library",
+      "label": "Library",
+      "type": "choice",
+      "choices_from": "workspace-libs",
+      "required": true,
+      "help": "A library you made in your workspace. Libraries already in the project are not listed.",
+      "default": null
+    }
+  ],
+  "needs_workspace": true
+}

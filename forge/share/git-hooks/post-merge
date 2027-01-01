@@ -1,0 +1,7 @@
+#!/bin/sh
+# Forge Silicon git hook (post-merge): makes cells you are not editing read-only again after a pull
+# or merge.
+# Installed by "forge setup" (git config core.hooksPath <master>/forge/share/git-hooks).
+# The work is done by forge/libexec/gitsync.py, found relative to this file.
+here=$(cd "$(dirname "$0")" && pwd -P)
+exec python3 "$here/../../libexec/gitsync.py" hook post-merge "$@"

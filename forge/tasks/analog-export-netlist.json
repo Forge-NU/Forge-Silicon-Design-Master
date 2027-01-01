@@ -1,0 +1,36 @@
+{
+  "id": "analog-export-netlist",
+  "title": "Export a netlist for co-simulation",
+  "area": "analog",
+  "requires": [],
+  "description": "Writes a Spectre netlist of a shared cell to analog/netlists/LIB/CELL.scs, which digital testbenches use in co-simulation. Run it again after every change to the cell, and share the netlist together with the library.",
+  "command": [
+    "forge",
+    "analog",
+    "export-netlist",
+    "{cell.0}",
+    "{cell.1}",
+    "{view}"
+  ],
+  "inputs": [
+    {
+      "name": "cell",
+      "label": "Cell",
+      "type": "choice",
+      "choices_from": "analog-cells",
+      "required": true,
+      "help": "A cell in one of the project's shared libraries, shown as library/cell.",
+      "default": null
+    },
+    {
+      "name": "view",
+      "label": "View",
+      "type": "text",
+      "required": false,
+      "default": "schematic",
+      "help": "The view to netlist. Leave it as schematic unless you know you need another one.",
+      "choices_from": null
+    }
+  ],
+  "needs_workspace": true
+}

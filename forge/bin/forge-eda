@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# Start one Cadence (or legacy Synopsys) tool with this project's environment,
+# in the current directory. Execute it; do not source it. Environment changes
+# stay in this process. Most people use "forge launch TOOL" instead, which
+# runs this from the project's workspace.
+set -e
+source "$(dirname -- "$0")/../lib/common.sh"
+tools='virtuoso si spectre innovus tempus genus xrun simvision hspice pegasus qrc lec'
+tool=${1:-help}
+case " $tools " in
+  *" $tool "*) shift;;
+  *) [[ $tool =~ ^(help|--help|-h)$ ]] || forge_warn "Unknown tool: $tool"
+     echo "Usage: forge-eda {${tools// /|}} [arguments...]"
+     [[ $tool =~ ^(help|--help|-h)$ ]]; exit;;
+esac
+forge_workdir
+if [[ -n $FORGE_COURSE_SETUP ]]; then
+    [[ -r "$FORGE_COURSE_SETUP" ]] || forge_die "Missing course setup: $FORGE_COURSE_SETUP"
+    # Some setup scripts assume a non-strict shell, so source before applying
+    # our scoped overrides.
+    set +e
+    source "$FORGE_COURSE_SETUP"
+    setup_rc=$?
+    set -e
+    [[ $setup_rc == 0 ]] || forge_die "Course setup failed ($setup_rc)."
+fi
+export LM_LICENSE_FILE="$FORGE_CADENCE_LICENSE" CDS_LIC_FILE="$FORGE_CADENCE_LICENSE"
+# The 2025/2026 releases do not list Rocky 8 as supported; skip the startup OS check.
+export CDS_SKIP_OS_CHECK_ON_STARTUP=1
+export PDKS="$FORGE_PDK_ROOT"
+# The workspace's PDK profile (made by forge setup) sets PDK_HOME,
+# SKY130_SCL_ROOT, PEGASUS_DRC, FORGE_PDK_CONFIG and the model paths.
+if [[ -n ${FORGE_PDK_ENV:-} && -f $FORGE_PDK_ENV ]]; then
+    forge_home_path "$FORGE_PDK_ENV"
+    [[ -O "$FORGE_PDK_ENV" ]] || forge_die 'PDK profile must be a file you own.'
+    source "$FORGE_PDK_ENV"
+fi
+cad=$FORGE_CADENCE_ROOT
+vhome="$cad/$FORGE_VIRTUOSO_RELEASE"
+need_motif() {
+    # IC25.1 and the 26.1 digital tools no longer bundle libXm.so.4, which Rocky 8 lacks.
+    forge_home_path "$FORGE_MOTIF_ROOT"
+    [[ -r "$FORGE_MOTIF_ROOT/usr/lib64/libXm.so.4" ]] || forge_die 'Motif is missing; run: forge setup'
+    export LD_LIBRARY_PATH="$FORGE_MOTIF_ROOT/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+}
+case "$tool" in
+  pegasus|qrc|lec)
+    unset OA_HOME
+    # Prefer the site's executable; fall back to the installed release.
+    case "$tool" in
+      pegasus) installed="$cad/$FORGE_PEGASUS_RELEASE/bin/pegasus";;
+      qrc) installed="$cad/$FORGE_QUANTUS_RELEASE/bin/qrc";;
+      lec) installed="$cad/$FORGE_CONFORMAL_RELEASE/bin/lec";;
+    esac
+    binary=$(command -v "$tool") || binary=$installed;;
+  hspice)
+    forge_home_path "$FORGE_HSPICE_ROOT"
+    [[ -r "$FORGE_HSPICE_ROOT/usr/lib/libnsl.so.1" && -r "$FORGE_HSPICE_ROOT/usr/lib/libnspr4.so" ]] || forge_die 'Run forge/libexec/bootstrap-hspice.sh first.'
+    export SNPSLMD_LICENSE_FILE=${FORGE_SYNOPSYS_LICENSE:-${SNPSLMD_LICENSE_FILE:-}}
+    [[ -n "$SNPSLMD_LICENSE_FILE" ]] || forge_die 'Set FORGE_SYNOPSYS_LICENSE to the authorized server.'
+    export LD_LIBRARY_PATH="$FORGE_HSPICE_ROOT/usr/lib"
+    binary=${FORGE_HSPICE_BINARY:-/ECEnet/Apps1/linux/hspice/hspice/linux/hspice};;
+  virtuoso)
+    binary="$vhome/tools/dfII/bin/virtuoso"
+    need_motif
+    export CDSHOME="$vhome" CDS_HOME="$vhome"
+    # ADE Explorer will not simulate without Xvfb (EXPLORER-9512). It looks in
+    # /usr/bin, or in the directory CDS_XVFB_PATH names. Virtuoso still opens
+    # without it, so only warn.
+    if [[ ! -x /usr/bin/Xvfb && -z ${CDS_XVFB_PATH:-} ]]; then
+        forge_home_path "$FORGE_XVFB_ROOT"
+        if [[ -x "$FORGE_XVFB_ROOT/usr/bin/Xvfb" ]]; then
+            export CDS_XVFB_PATH="$FORGE_XVFB_ROOT/usr/bin"
+        else
+            forge_warn 'Xvfb not found; ADE simulations will fail. Run: forge setup'
+        fi
+    fi
+    # ADE, Pegasus and Quantus started from Virtuoso find their tools on PATH.
+    # Closing a Verilog view in the text editor runs xrun to check it; without
+    # Xcelium on PATH the editor cannot close.
+    export PATH="$vhome/bin:$vhome/tools/bin:$vhome/tools/dfII/bin:$cad/$FORGE_SPECTRE_RELEASE/bin:$cad/$FORGE_PEGASUS_RELEASE/bin:$cad/$FORGE_QUANTUS_RELEASE/bin:$cad/$FORGE_XCELIUM_RELEASE/tools/bin:$PATH"
+    # The VLAB VNC desktop advertises 96 DPI on a denser screen, so Virtuoso's
+    # Qt GUI renders too small. QT_SCALE_FACTOR scales the whole GUI, and
+    # child GUIs (ADE, Pegasus, Quantus) inherit it.
+    scale=${FORGE_VIRTUOSO_SCALE-1.5}
+    if [[ -n $scale ]]; then
+        [[ $scale =~ ^[0-9]+(\.[0-9]+)?$ ]] || forge_die "FORGE_VIRTUOSO_SCALE must be a number such as 1.5: $scale"
+        export QT_SCALE_FACTOR="$scale"
+    fi
+    # Logging off kills Virtuoso before it releases its edit locks, so the next
+    # session would open those cellviews read-only.
+    bash "$FORGE_HOME/libexec/clear-stale-locks.sh" || forge_warn 'stale-lock check failed; continuing.'
+    # Avoid stale default CDS.log locks in the user's home. Respect an explicit log.
+    has_log=false
+    for arg in "$@"; do [[ $arg == -log ]] && has_log=true; done
+    if [[ $has_log == false ]]; then
+        mkdir -p logs
+        set -- -log "$PWD/logs/virtuoso-$(date +%Y%m%d-%H%M%S)-$$.log" "$@"
+    fi;;
+  si)
+    # Virtuoso's batch netlister; it needs no display or Motif.
+    export CDSHOME="$vhome" CDS_HOME="$vhome"
+    export PATH="$vhome/bin:$vhome/tools/bin:$vhome/tools/dfII/bin:$PATH"
+    binary="$vhome/tools/dfII/bin/si";;
+  spectre) binary="$cad/$FORGE_SPECTRE_RELEASE/bin/spectre";;
+  innovus|tempus)
+    need_motif
+    unset OA_HOME
+    if [[ $tool == innovus ]]; then binary="$cad/$FORGE_DDI_RELEASE/bin/innovus"
+    else binary="$FORGE_CADENCE_LEGACY_ROOT/$FORGE_TEMPUS_RELEASE/bin/tempus"; fi;;
+  genus) unset OA_HOME; binary="$cad/$FORGE_DDI_RELEASE/bin/genus";;
+  xrun|simvision)
+    unset OA_HOME LD_LIBRARY_PATH
+    # SimVision otherwise starts its 32-bit build, and Rocky 8 hosts have no
+    # 32-bit libX11. The 64-bit build needs only system libraries.
+    export CDS_AUTO_64BIT=ALL
+    # Project cds.lib files define analogLib and basic under $CDSHOME.
+    export CDSHOME="$vhome"
+    # AMS Designer starts the Spectre found on PATH as its analog engine.
+    export PATH="$cad/$FORGE_SPECTRE_RELEASE/bin:$PATH"
+    binary="$cad/$FORGE_XCELIUM_RELEASE/tools/bin/$tool";;
+esac
+[[ -x "$binary" ]] || forge_die "Launcher missing or not executable: $binary"
+exec "$binary" "$@"

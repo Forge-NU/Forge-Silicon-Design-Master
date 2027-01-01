@@ -1,0 +1,14 @@
+{
+  "id": "clear-locks",
+  "title": "Clear stale Virtuoso locks",
+  "area": "analog",
+  "requires": [],
+  "description": "Removes edit locks left behind by your own Virtuoso sessions that no longer run (for example after you logged off without closing Virtuoso), so cells stop opening read-only. Locks of running sessions and of other people are kept.",
+  "command": [
+    "forge",
+    "clear-locks"
+  ],
+  "inputs": [],
+  "needs_workspace": true,
+  "cwd": "workspace"
+}

@@ -1,0 +1,12 @@
+# Forge Silicon project catalog: the projects members can join from the
+# Forge Silicon app or with "forge join NAME". One line per project, five
+# columns separated by single TAB characters:
+#   name    short id, same as FORGE_PROJECT in the project's forge.conf
+#   title   shown in the app
+#   url     clone URL (members need read access on GitHub)
+#   areas   comma list: analog, digital, integration
+#   status  active or archived (archived projects are listed but not offered)
+# Lines starting with # are ignored. Admins edit this file; project leads ask
+# an admin to add their project after "forge new-project" (docs/starting-a-project.md).
+# Example (remove the leading "# " to use it):
+# example	Example Chip	git@github.com:Forge-NU/example.git	analog,digital,integration	active

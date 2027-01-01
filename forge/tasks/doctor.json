@@ -1,0 +1,25 @@
+{
+  "id": "doctor",
+  "title": "Check my setup",
+  "area": "any",
+  "requires": [],
+  "description": "Checks your account, this project and your workspace: tools, licenses, PDK and project files. It changes nothing.",
+  "command": [
+    "forge",
+    "doctor",
+    "{run}"
+  ],
+  "inputs": [
+    {
+      "name": "run",
+      "label": "Also start each tool once (a few minutes)",
+      "type": "bool",
+      "flag": "--run",
+      "default": false,
+      "help": "Starts each tool the project uses on a tiny example, to prove it really works.",
+      "choices_from": null,
+      "required": false
+    }
+  ],
+  "needs_workspace": false
+}

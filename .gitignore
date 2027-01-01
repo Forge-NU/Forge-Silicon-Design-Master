@@ -1,0 +1,4 @@
+# Forge Silicon Design Master. Project files (design data, tool output) never
+# live here; projects get their own .gitignore from forge/skel/gitignore.
+__pycache__/
+*.pyc

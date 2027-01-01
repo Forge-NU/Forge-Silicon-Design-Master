@@ -1,0 +1,25 @@
+{
+  "id": "digital-synth",
+  "title": "Synthesize a digital block",
+  "area": "digital",
+  "requires": [],
+  "description": "Turns the block's RTL into standard cells with Genus, using the project's PDK, in a fresh folder under your workspace's build/. It can take several minutes.",
+  "command": [
+    "forge",
+    "digital",
+    "synth",
+    "{block}"
+  ],
+  "inputs": [
+    {
+      "name": "block",
+      "label": "Block",
+      "type": "choice",
+      "choices_from": "blocks",
+      "required": true,
+      "help": "A block in digital/blocks.",
+      "default": null
+    }
+  ],
+  "needs_workspace": true
+}

@@ -1,0 +1,28 @@
+# Per-person settings
+config/local.sh
+.env
+# Tool output never belongs in the repository; runs go to your workspace.
+build/
+*.log
+*.err
+*.raw/
+xcelium.d/
+waves.shm/
+*.vcd
+*.bundle
+__pycache__/
+# Virtuoso runtime files inside analog/libs; commit .oa, .tag, data.dm,
+# .oalib and maestro.sdb files, not locks or simulation results.
+*.cdslck
+*.cdslck.*
+# Virtuoso's backup of the previous save (sch.oa-, layout.oa-): rewritten on
+# every save, so tracking it turns each save into an extra change.
+*.oa-
+.cadence/
+analog/libs/**/maestro/results/
+analog/libs/**/maestro/history/
+analog/libs/**/maestro/.running
+analog/libs/**/adexl/results/
+analog/libs/**/adexl/history/
+*.oacache
+.simvision/

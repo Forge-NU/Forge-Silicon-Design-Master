@@ -1,0 +1,36 @@
+{
+  "id": "digital-sim",
+  "title": "Simulate a digital block",
+  "area": "digital",
+  "requires": [],
+  "description": "Runs the block's testbench with Xcelium in a fresh folder under your workspace's build/. It passes when the testbench reports success.",
+  "command": [
+    "forge",
+    "digital",
+    "sim",
+    "{block}",
+    "{gui}"
+  ],
+  "inputs": [
+    {
+      "name": "block",
+      "label": "Block",
+      "type": "choice",
+      "choices_from": "blocks",
+      "required": true,
+      "help": "A block in digital/blocks.",
+      "default": null
+    },
+    {
+      "name": "gui",
+      "label": "Open the waveform viewer",
+      "type": "bool",
+      "flag": "-gui",
+      "default": false,
+      "help": "Opens SimVision so you can look at the waveforms. The task finishes when you close it.",
+      "choices_from": null,
+      "required": false
+    }
+  ],
+  "needs_workspace": true
+}

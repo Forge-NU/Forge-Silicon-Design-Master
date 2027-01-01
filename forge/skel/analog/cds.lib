@@ -1,0 +1,6 @@
+-- Shared Virtuoso libraries tracked in Git.
+-- Every member's workspace cds.lib includes this file (through
+-- ~/forge-work/<project>/.forge/cds.lib), so every library listed here appears
+-- in Library Manager. Paths are relative to this file. One line per library
+-- under analog/libs (forge analog share-lib adds it for you):
+--   DEFINE <LibName> libs/<LibName>
