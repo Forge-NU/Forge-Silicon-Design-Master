@@ -25,7 +25,7 @@ conflicts), [where things go](https://github.com/Forge-NU/Forge-Silicon-Design-M
 
 Cells you have not claimed are read-only: Virtuoso opens them read-only.
 
-1. **Sync > Get latest** in the Forge Silicon app.
+1. **Sync > Get latest** in the Forge Silicon Design Hub.
 2. **Cells > Edit a cell...**, or **Forge > Edit this cell** in Virtuoso
    (`forge cell edit LIB/CELL`). If someone else holds it, you see who.
 3. Edit and save in Virtuoso.

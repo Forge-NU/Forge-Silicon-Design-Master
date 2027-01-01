@@ -12,7 +12,7 @@ forge/bin/forge        the command (forge help); forge-eda starts one Cadence to
 forge/lib/             settings and project selection (common.sh), site defaults (defaults.sh),
                        filelist reader (filelist.py), cds.lib and Xvfb helpers
 forge/libexec/         one script per command (gitsync.py: forge sync and forge cell)
-forge/gui/             the Forge Silicon app, "Forge Silicon Hub" (hub.py)
+forge/gui/             the Forge Silicon Design Hub (hub.py)
 forge/tasks/           the Tasks tab's task definitions (one JSON file each)
 forge/share/           shim, icon, Git hooks, Virtuoso Forge menu (skill/forge-menu.il),
                        smoke-test inputs for forge doctor --run

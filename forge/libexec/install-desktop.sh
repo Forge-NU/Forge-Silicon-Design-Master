@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Add the Forge Silicon Hub to the desktop menus, so tools start with a
+# Add the Forge Silicon Design Hub to the desktop menus, so tools start with a
 # click instead of a command. "forge install" and "forge setup" run this;
 # rerun it any time.
 #
@@ -78,7 +78,7 @@ $marker
 EOF
     chmod 755 "$1"
 }
-entry "$apps/forge-silicon.desktop" 'Forge Silicon' \
+entry "$apps/forge-silicon.desktop" 'Forge Silicon Design Hub' \
       'Start the Cadence tools, browse files and share work for your Forge projects' \
       "/bin/bash $(q "$launcher") gui" 'StartupWMClass=forge-silicon'
 made=("$apps/forge-silicon.desktop")

@@ -45,7 +45,7 @@ export USER=demolead LOGNAME=demolead GIT_CONFIG_GLOBAL=$D/leadhome/gitconfig \\
 EOF
 cat > "$D/open-hub.sh" <<EOF
 #!/usr/bin/env bash
-# The member's Forge Hub on your desktop session.
+# The member's Design Hub on your desktop session.
 source $D/env.sh
 export DISPLAY=\${DISPLAY:-:0} XAUTHORITY=\${XAUTHORITY:-/run/user/$uid/Xauthority}
 cd "\$HOME" && exec forge gui

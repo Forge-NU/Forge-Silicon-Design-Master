@@ -24,7 +24,7 @@ curl -fsSL https://raw.githubusercontent.com/Forge-NU/Forge-Silicon-Design-Maste
 
 This clones this repository into `~/.local/share/forge-silicon/master` and
 runs `forge install`: the `forge` command in `~/.local/bin`, the
-**Forge Silicon** app in Activities, and private copies of Motif and Xvfb,
+**Forge Silicon Design Hub** in Activities, and private copies of Motif and Xvfb,
 which the Cadence tools need on Rocky 8. Get newer tools later with
 **Update Forge tools** (app, **Help & settings** tab), or
 `forge update-tools`.
@@ -33,7 +33,7 @@ which the Cadence tools need on Rocky 8. Get newer tools later with
 
 First set up GitHub access once (app: **Help & settings > Set up GitHub
 access**; terminal: `forge github-ssh`); projects are cloned and shared
-over SSH. Then open **Activities**, search for **Forge Silicon**, press
+over SSH. Then open **Activities**, search for **Forge Silicon Design Hub**, press
 **Join a project...**, pick the project and press **Join**. Or, in a
 terminal:
 
@@ -66,7 +66,7 @@ still push it and ask for the catalog line.
 
 - [Getting started](docs/getting-started.md): install, GitHub access, join a project, first day
 - [Working together](docs/working-together.md): claiming cells, Get latest, Share my work, conflicts
-- [The Forge Silicon app](docs/hub.md): every tab, the terminal panel, the Forge menu in Virtuoso, troubleshooting
+- [The Forge Silicon Design Hub](docs/hub.md): every tab, the terminal panel, the Forge menu in Virtuoso, troubleshooting
 - [Several projects at once](docs/multiple-projects.md): checkouts, workspaces, which project a command uses, settings
 - [Starting a project](docs/starting-a-project.md): for project leads
 - [Where things go](docs/layout.md): master and project layout, from blocks to a chip
@@ -93,7 +93,7 @@ else your only project. `forge info` shows the choice.
 ```
 forge/bin/forge        the command (forge help)
 forge/bin/forge-eda    starts one Cadence tool with the project's environment
-forge/gui/hub.py       the Forge Silicon app (forge gui)
+forge/gui/hub.py       the Forge Silicon Design Hub (forge gui)
 forge/lib/             settings, project selection (common.sh), site defaults (defaults.sh)
 forge/libexec/         one script per command (sync and cells: gitsync.py)
 forge/share/           shim, icon, Git hooks, Virtuoso Forge menu (skill/), smoke-test inputs

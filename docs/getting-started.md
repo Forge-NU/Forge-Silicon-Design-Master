@@ -2,7 +2,7 @@
 
 For every Forge Silicon member, on a Northeastern COE VLAB Rocky Linux 8
 desktop. You need a GitHub account and a VLAB login. Most of this is done
-once; after that you work from the **Forge Silicon** app.
+once; after that you work from the **Forge Silicon Design Hub**.
 
 1. [Install the Forge tools](#1-install-the-forge-tools-once) (once)
 2. [Set up GitHub access](#2-set-up-github-access-once) (once)
@@ -21,7 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/Forge-NU/Forge-Silicon-Design-Maste
 It downloads the Forge tools (about 100 MB, once) into
 `~/.local/share/forge-silicon/master` and installs:
 
-- the **Forge Silicon** app, which you find in **Activities** by typing
+- the **Forge Silicon Design Hub**, which you find in **Activities** by typing
   "Forge";
 - the `forge` command in `~/.local/bin`;
 - private copies of two pieces the Cadence tools need but the VLAB hosts
@@ -54,7 +54,7 @@ that GitHub knows. One key serves all your projects.
 
 1. Ask your project lead to add your GitHub account to the project's
    repository in the **Forge-NU** organization.
-2. In the Forge Silicon app, open **Help & settings** and press
+2. In the Forge Silicon Design Hub, open **Help & settings** and press
    **Set up GitHub access**. In a terminal: `forge github-ssh`.
 3. It asks for your GitHub username, your name and your email (in the app,
    click into the panel at the bottom and type your answers), then makes a
@@ -73,7 +73,7 @@ GitHub account knows (or its `noreply` address).
 
 ## 3. Join your project (once per project)
 
-In the Forge Silicon app, press **Join a project...** at the bottom of the
+In the Forge Silicon Design Hub, press **Join a project...** at the bottom of the
 left column, pick your project from the list and press **Join** (projects
 marked "you have it" are already in your list). The app
 downloads the project into `~/projects/<project>`, makes your private

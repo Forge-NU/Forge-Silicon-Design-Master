@@ -123,6 +123,6 @@ bash "$FORGE_HOME/libexec/check-analog-libs.sh" ||
 cat <<EOF
 
 Moved $name to analog/libs/$name. Restart Virtuoso (or reopen Library Manager) to see it there.
-To share it with your team (the Forge Hub's Share button does the same):
+To share it with your team (the Design Hub's Share button does the same):
   forge sync share -m "Add $name library"
 EOF

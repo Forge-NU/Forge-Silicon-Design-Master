@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Graphical tools for the selected project, started in the background and
-# tracked per workspace, for the Forge Hub and the desktop menu entries.
+# tracked per workspace, for the Design Hub and the desktop menu entries.
 #
 # Usage: forge tools [--json]                     the tools this project uses
 #        forge launch --detach [--gui] TOOL [ARGS]  start TOOL in the background
@@ -14,7 +14,7 @@
 # log is shown. --gui also shows that in a dialog (for desktop menu entries).
 set -uo pipefail
 source "$(dirname -- "$0")/../lib/common.sh"
-APP='Forge Silicon'
+APP='Forge Silicon Design Hub'
 ICON=$FORGE_HOME/share/forge-silicon.svg
 run_dir=${FORGE_WORKSPACE:+$FORGE_WORKSPACE/.forge/run}
 
@@ -157,7 +157,7 @@ cmd_launch() {
         exit 1
     }
     if [[ -z $FORGE_PROJECT || -z $FORGE_WORKSPACE || ! -d $FORGE_WORKSPACE ]]; then
-        (( gui )) && fail "$title: this project has no workspace yet. Open the Forge Hub and run setup first."
+        (( gui )) && fail "$title: this project has no workspace yet. Open the Design Hub and run setup first."
         forge_need_workspace
     fi
     # With no arguments a background start opens the tool's graphical mode.

@@ -328,7 +328,7 @@ placeholder inside one element is not substituted.
   `forge launch --detach virtuoso -replay FILE`; when Virtuoso is already
   running for the project it only tells the user where to open the cell.
 - New project runs `forge new-project ...`, then `forge --repo DIR setup`.
-- Desktop entries (`forge desktop`): "Forge Silicon" = `forge gui`
+- Desktop entries (`forge desktop`): "Forge Silicon Design Hub" = `forge gui`
   (`StartupWMClass=forge-silicon`); "Virtuoso - <title>" =
   `forge --repo CHECKOUT launch --gui virtuoso`.
 - Tests: `forge/tests/test-hub.sh` (private Xvfb, `hub.py --selftest --shots DIR`
@@ -339,7 +339,7 @@ placeholder inside one element is not substituted.
 The workspace `.cdsinit` (written by setup) loads
 `$FORGE_HOME/share/skill/forge-menu.il`, which adds a **Forge** menu to the
 CIW and to schematic/layout windows: Edit this cell, Done editing, Share my
-work, Get latest, Share library, Export netlist, Open Forge Hub. Each item
+work, Get latest, Share library, Export netlist, Open Design Hub. Each item
 runs the matching `forge --repo <checkout> ...` command with
 `ipcBeginProcess` and shows the exit status and stderr in a dialog. After
 `cell edit` succeeds it reopens the current cellview in edit mode.
@@ -358,7 +358,7 @@ Details (implemented in `forge/share/skill/forge-menu.il`, tested by
   `deRegUserTriggers` menu triggers, `schematic`, `schematicSymbol` and
   `maskLayout` windows (IC25.1 keeps every registered trigger).
 - Command line: `bash $ForgeMenuForge --repo <checkout> ARGS... </dev/null`,
-  in Virtuoso's environment. One command at a time (Open Forge Hub excepted).
+  in Virtuoso's environment. One command at a time (Open Design Hub excepted).
 - Edit this cell: `cell edit LIB/CELL`; on 0, switches every open cellview of
   the cell to edit mode. Done editing: refuses locally if unsaved, asks for a
   message, switches the cell to read mode (releases `.cdslck`), runs
@@ -369,7 +369,7 @@ Details (implemented in `forge/share/skill/forge-menu.il`, tested by
   conflict points to the Hub's Sync tab. Share library: `analog share-lib
   <dir>` for the window's private workspace library, or one picked from a
   list; open cells of it are refused locally. Export netlist:
-  `analog export-netlist LIB CELL schematic`. Open Forge Hub: `gui`, dialog
+  `analog export-netlist LIB CELL schematic`. Open Design Hub: `gui`, dialog
   only on failure. Cells of libraries outside `analog/libs` are private: Edit
   and Done tell the user so and run nothing.
 - Dialog wording: 0 "Done." plus output; 3 "Forge refused this, to protect

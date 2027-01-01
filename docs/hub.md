@@ -1,12 +1,11 @@
-# The Forge Silicon app (Forge Silicon Hub)
+# The Forge Silicon Design Hub
 
 One window to start the Cadence tools, browse a project's files, claim and
 share cells, and run the project's tasks, without typing commands. Every
 button runs a `forge` command, shown below next to it, so anything you do in
 the app can also be done in a terminal and the other way round.
 
-Open it from **Activities**: type "Forge" and choose **Forge Silicon** (the
-window is titled **Forge Silicon Hub**). In a terminal: `forge gui`.
+Open it from **Activities**: type "Forge" and choose **Forge Silicon Design Hub**. In a terminal: `forge gui`.
 
 ## The window
 
@@ -188,7 +187,7 @@ on; **F1** opens these guides; **Ctrl+Q** or **Ctrl+W** closes the app
 
 Written by `forge install` and `forge setup`, rebuilt by `forge desktop`:
 
-- **Forge Silicon** in Activities: this app.
+- **Forge Silicon Design Hub** in Activities: this app.
 - **Virtuoso - <project title>** in Activities, one per analog project you
   joined: starts Virtuoso for that project directly
   (`forge --repo CHECKOUT launch --gui virtuoso`).
@@ -215,12 +214,12 @@ shows the result in a dialog:
   asks for a note, then shares all your saved changes.
 - **Get latest**: refuses while any project cell has unsaved changes; then
   gets the team's work and refreshes open cells. To settle a conflict, use
-  **Open Forge Hub**, Sync tab.
+  **Open Design Hub**, Sync tab.
 - **Share library**: moves one of your private workspace libraries into the
   project; then use **Share my work**.
 - **Export netlist**: writes the schematic's netlist for co-simulation
   (save the cell first).
-- **Open Forge Hub**: opens this app.
+- **Open Design Hub**: opens this app.
 
 ## Troubleshooting
 

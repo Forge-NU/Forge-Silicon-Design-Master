@@ -11,7 +11,7 @@
 #   - git-lfs, when FORGE_LOCK_BACKEND=lfs
 #   - the "forge" command in ~/.local/bin
 #   - the Forge Silicon menu entry (--no-desktop skips)
-# Projects are added afterwards: forge join NAME, or from the Forge Silicon app.
+# Projects are added afterwards: forge join NAME, or from the Forge Silicon Design Hub.
 set -euo pipefail
 source "$(dirname -- "$0")/../lib/common.sh"
 bootstrap=1 desktop=1
@@ -57,7 +57,7 @@ fi
 cat <<EOF
 
 Done. Next, join a project:
-  in the Forge Silicon app (Activities, search "Forge"), or
+  in the Forge Silicon Design Hub (Activities, search "Forge"), or
   forge catalog              the projects you can join
   forge join NAME            clone one into ~/projects/NAME and set it up
 EOF

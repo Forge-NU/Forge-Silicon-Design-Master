@@ -81,7 +81,7 @@ forge_registry_listing() {  # the registered projects, for messages
     if [[ -s $FORGE_REGISTRY ]]; then
         awk -F '\t' '{ printf "  %-16s %s\n", $1, $3 }' "$FORGE_REGISTRY"
     else
-        echo '  (none yet: join one with "forge join NAME", or from the Forge Silicon app)'
+        echo '  (none yet: join one with "forge join NAME", or from the Forge Silicon Design Hub)'
     fi
 }
 _forge_select_reason=
@@ -120,7 +120,7 @@ $matches"
         done < "$FORGE_REGISTRY"
     fi
     if (( n == 1 )); then forge_repo=$d
-    elif (( n == 0 )); then _forge_select_reason='you have no Forge project set up yet. Join one with "forge join NAME" (forge catalog lists them) or from the Forge Silicon app.'
+    elif (( n == 0 )); then _forge_select_reason='you have no Forge project set up yet. Join one with "forge join NAME" (forge catalog lists them) or from the Forge Silicon Design Hub.'
     else _forge_select_reason="you have several projects; cd into one, or add --project NAME before the command (forge --project NAME ...). Yours:
 $(forge_registry_listing)"
     fi

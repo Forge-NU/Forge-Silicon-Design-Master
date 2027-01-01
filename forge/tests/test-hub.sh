@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Headless test of the Forge Silicon Hub (forge/gui/hub.py):
+# Headless test of the Forge Silicon Design Hub (forge/gui/hub.py):
 #   - starts a private Xvfb (never the user's desktop; on VLAB, DISPLAY=:100
 #     is the user's real GNOME session),
 #   - runs "forge gui --selftest" against fake-forge.py and a fake project, which

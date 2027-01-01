@@ -58,7 +58,7 @@ Start tools (in your workspace for the project):
   forge tools                 the tools this project uses, and whether they can start
   forge running               tools Forge started for you in this project
   forge stop PID              stop one of them
-  forge gui                   the Forge Silicon Hub window (also in the Activities menu)
+  forge gui                   the Forge Silicon Design Hub window (also in the Activities menu)
   forge desktop [--icons] [--remove]   add or remove the menu entries and desktop icons
   forge eda TOOL [ARGS]       run a tool in the current folder instead of the workspace
 

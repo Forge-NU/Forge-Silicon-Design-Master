@@ -4,7 +4,7 @@ How a team shares one project without losing anyone's work. Each project is
 one Git repository on GitHub; everyone has their own copy (checkout) and
 shares changes through GitHub. Everyone commits straight to `main`: there
 are no branches and no pull requests to manage. The buttons named below are
-in the Forge Silicon app ([hub.md](hub.md)) and in the **Forge** menu of
+in the Forge Silicon Design Hub ([hub.md](hub.md)) and in the **Forge** menu of
 Virtuoso.
 
 ## Why analog cells need claims
@@ -130,7 +130,7 @@ teammate both changed ..."):
 
 After each choice Forge gets the latest again. If you kept your version,
 press **Share my work** to send it. In Virtuoso, the **Forge** menu only
-reports the conflict: choose in the app (**Forge > Open Forge Hub**, Sync
+reports the conflict: choose in the app (**Forge > Open Design Hub**, Sync
 tab). For analog cells a conflict should only happen when someone edited
 without a claim; talk to them before choosing.
 

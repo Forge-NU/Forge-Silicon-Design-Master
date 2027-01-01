@@ -32,7 +32,7 @@ deletion; nothing else is needed.
 
 ## 3. Create the project
 
-In the Forge Silicon app, press **New project...** (bottom of the left
+In the Forge Silicon Design Hub, press **New project...** (bottom of the left
 column). Fill in **Name** and **Title**, keep or untick **Analog design**
 and **Digital design** (both are ticked; keep at least one), check
 **Folder** (default `~/projects/<name>`) and paste the **GitHub address**

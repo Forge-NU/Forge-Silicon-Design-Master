@@ -105,6 +105,6 @@ fi
 cat <<EOF
 
 Done. Workspace: $ws
-Start Virtuoso:   forge launch virtuoso      (or the Forge Silicon app in Activities)
+Start Virtuoso:   forge launch virtuoso      (or the Forge Silicon Design Hub in Activities)
 Check the tools:  forge doctor --run
 EOF

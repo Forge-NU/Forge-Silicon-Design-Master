@@ -1,5 +1,5 @@
 ;; Forge menu for Virtuoso (IC25.1): Edit this cell, Done editing, Share my
-;; work, Get latest, Share library, Export netlist, Open Forge Hub.
+;; work, Get latest, Share library, Export netlist, Open Design Hub.
 ;;
 ;; Loaded by the workspace's .forge/forge.il (written by "forge setup"),
 ;; which the workspace .cdsinit loads. That file sets, before loading this one:
@@ -184,7 +184,7 @@ procedure(ForgeMenuRun(title args @key onDone data (quiet nil) (exclusive t))
   let((child)
     cond(
       (!ForgeMenuRepo || !ForgeMenuForge && !getShellEnvVar("FORGE_MENU_CMD")
-        ForgeMenuShow(title "This Virtuoso was not started from a Forge workspace, so the\nForge menu does not know your project. Start Virtuoso from the\nForge Hub or with: forge launch virtuoso" 'error)
+        ForgeMenuShow(title "This Virtuoso was not started from a Forge workspace, so the\nForge menu does not know your project. Start Virtuoso from the\nDesign Hub or with: forge launch virtuoso" 'error)
         nil)
       (exclusive && ForgeMenuBusy
         ForgeMenuShow(title sprintf(nil "Forge is still busy with: %s\nWait for its message, then try again."
@@ -342,7 +342,7 @@ procedure(ForgeMenuAfterPull(job)
   ;; Exit 3: a cell open here would be rewritten (forge's message says which).
   ;; Exit 1 with a conflict: choosing mine/theirs happens in the Hub.
   when(job->status == 1 && rexMatchp("[Cc]onflict" strcat(job->err job->out))
-    job->note = "To choose which version to keep (mine or theirs), use\nForge > Open Forge Hub, Sync tab.")
+    job->note = "To choose which version to keep (mine or theirs), use\nForge > Open Design Hub, Sync tab.")
   when(job->status == 0
     ddUpdateLibList()
     foreach(cv ForgeMenuCheckoutCVs()
@@ -394,8 +394,8 @@ procedure(ForgeMenuExportNetlist(@optional w)
         ForgeMenuRun(title list("analog" "export-netlist" cv~>libName cv~>cellName "schematic"))))))
 
 procedure(ForgeMenuOpenHub(@optional w)
-  ;; Start the Forge Hub; only a failure shows a message.
-  ForgeMenuRun("Open Forge Hub" list("gui") ?quiet t ?exclusive nil))
+  ;; Start the Design Hub; only a failure shows a message.
+  ForgeMenuRun("Open Design Hub" list("gui") ?quiet t ?exclusive nil))
 
 ;; ------------------------------------------------------------------ menus
 
@@ -407,7 +407,7 @@ ForgeMenuItems = list(
   list("Get latest"       "ForgeMenuGetLatest()")
   list("Share library"    "ForgeMenuShareLib()")
   list("Export netlist"   "ForgeMenuExportNetlist()")
-  list("Open Forge Hub"   "ForgeMenuOpenHub()"))
+  list("Open Design Hub"   "ForgeMenuOpenHub()"))
 
 procedure(ForgeMenuBuild(prefix)
   ;; A new "Forge" pulldown menu; PREFIX keeps the handles unique per window type.

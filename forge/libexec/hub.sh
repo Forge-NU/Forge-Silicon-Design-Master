@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# forge gui: open the Forge Silicon Hub (forge/gui/hub.py). Falls back to the
+# forge gui: open the Forge Silicon Design Hub (forge/gui/hub.py). Falls back to the
 # older zenity launcher (gui.sh) when the system Python cannot load GTK 3 and
 # VTE, or when FORGE_HUB_LEGACY=1.
 #
@@ -16,5 +16,5 @@ from gi.repository import Gtk, Vte'
 if [[ -z ${FORGE_HUB_LEGACY:-} && -n $py ]] && "$py" -c "$probe" 2>/dev/null; then
     exec "$py" "$here/../gui/hub.py" "$@"
 fi
-echo 'forge: the Forge Hub needs python3-gobject with GTK 3 and VTE; opening the simple launcher instead.' >&2
+echo 'forge: the Design Hub needs python3-gobject with GTK 3 and VTE; opening the simple launcher instead.' >&2
 exec bash "$here/gui.sh" "$@"
