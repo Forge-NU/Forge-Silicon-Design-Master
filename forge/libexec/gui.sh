@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Forge Silicon launcher: pick a project, then start a Cadence tool or do a
 # common task, without typing commands. Uses zenity dialogs (installed on the
-# VLAB Rocky 8 GNOME desktop). Open it from Activities > "Forge Silicon"
+# VLAB Rocky 8 GNOME desktop). Open it from Activities > "Forge Silicon Design Hub"
 # (installed by "forge desktop"), or run: forge gui
 #
 #   forge gui                     the launcher
@@ -16,7 +16,7 @@
 # project checkouts have no forge/ folder of their own.
 set -uo pipefail
 source "$(dirname -- "$0")/../lib/common.sh"
-APP='Forge Silicon'
+APP='Forge Silicon Design Hub'
 ICON=$FORGE_HOME/share/forge-silicon.svg
 have_gui() { [[ -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v zenity >/dev/null; }
 z() { zenity --title="$APP" --window-icon="$ICON" "$@" 2>/dev/null; }
@@ -191,7 +191,7 @@ sync_failed() {  # TITLE: explain a failed sync pull/share ($out_file has its ou
     { case $rc in
         3) echo 'Forge stopped this to protect your work. Nothing was changed.';;
         1) echo 'It did not finish. If it says you and a teammate changed the same cell or file,'
-           echo 'open the Forge Silicon Hub (Sync tab) to keep your version or theirs, or run'
+           echo 'open the Forge Silicon Design Hub (Sync tab) to keep your version or theirs, or run'
            echo 'the "forge sync resolve" line shown below in a terminal.';;
       esac
       echo; cat "$out_file"; } > "$out_file.msg"

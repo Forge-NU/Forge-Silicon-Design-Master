@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Task manifests and their input choices, for the Forge Hub.
+"""Task manifests and their input choices, for the Design Hub.
 
 Usage: forge tasks [--json]          tasks for the selected project's areas
        forge choices KIND [--json]   values for a task input (KIND: blocks,

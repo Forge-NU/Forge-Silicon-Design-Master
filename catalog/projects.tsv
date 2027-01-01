@@ -1,5 +1,5 @@
 # Forge Silicon project catalog: the projects members can join from the
-# Forge Silicon app or with "forge join NAME". One line per project, five
+# Forge Silicon Design Hub or with "forge join NAME". One line per project, five
 # columns separated by single TAB characters:
 #   name    short id, same as FORGE_PROJECT in the project's forge.conf
 #   title   shown in the app

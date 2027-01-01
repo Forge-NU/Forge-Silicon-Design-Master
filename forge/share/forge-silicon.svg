@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Forge Silicon launcher icon: a chip with pins and an anvil-like F mark. -->
+<!-- Forge Silicon launcher icon: a chip with pins and an F mark, in the Forge NU palette (forgenu.com). -->
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <g fill="#9aa4ad">
+  <g fill="#A36086">
     <rect x="30" y="10" width="8" height="16" rx="2"/><rect x="50" y="10" width="8" height="16" rx="2"/>
     <rect x="70" y="10" width="8" height="16" rx="2"/><rect x="90" y="10" width="8" height="16" rx="2"/>
     <rect x="30" y="102" width="8" height="16" rx="2"/><rect x="50" y="102" width="8" height="16" rx="2"/>
@@ -11,7 +11,7 @@
     <rect x="102" y="30" width="16" height="8" rx="2"/><rect x="102" y="50" width="16" height="8" rx="2"/>
     <rect x="102" y="70" width="16" height="8" rx="2"/><rect x="102" y="90" width="16" height="8" rx="2"/>
   </g>
-  <rect x="22" y="22" width="84" height="84" rx="10" fill="#26313b"/>
-  <rect x="30" y="30" width="68" height="68" rx="6" fill="none" stroke="#e8772e" stroke-width="3"/>
-  <path d="M48 42 h34 v10 h-22 v8 h18 v10 h-18 v16 h-12 z" fill="#f4f6f8"/>
+  <rect x="22" y="22" width="84" height="84" rx="10" fill="#422133"/>
+  <rect x="30" y="30" width="68" height="68" rx="6" fill="none" stroke="#BF5813" stroke-width="3"/>
+  <path d="M48 42 h34 v10 h-22 v8 h18 v10 h-18 v16 h-12 z" fill="#FAF9F4"/>
 </svg>

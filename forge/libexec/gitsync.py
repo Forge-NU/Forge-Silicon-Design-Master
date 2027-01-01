@@ -153,7 +153,7 @@ class Ctx(object):
 
 def find_root(path):
     if not path or not os.path.isdir(path):
-        raise Stop('No project checkout selected. Pick a project in the Forge Hub, '
+        raise Stop('No project checkout selected. Pick a project in the Design Hub, '
                    'or run this inside your project folder.')
     r = run_git(path, ['rev-parse', '--show-toplevel'], check=False)
     if r.rc != 0:
@@ -756,7 +756,7 @@ def conflict_message(missing, prefix=''):
     names = [unit_name(u) for u in missing]
     lines = [prefix + 'You and someone else both changed: %s.' % join_names(names),
              'Nothing was lost and nothing was changed yet. Choose which version to keep '
-             '(the Forge Silicon app asks you: Keep mine or Keep theirs), or in a terminal:']
+             '(the Forge Silicon Design Hub asks you: Keep mine or Keep theirs), or in a terminal:']
     for n in names:
         lines.append('  forge sync resolve %s --mine     keep your version' % n)
         lines.append('  forge sync resolve %s --theirs   keep the version on GitHub' % n)

@@ -8,7 +8,7 @@ and how `forge` knows which project you mean.
 
 | Repository | What it holds | Who changes it |
 |---|---|---|
-| **Forge-Silicon-Design-Master** (this one) | the `forge` command, the Forge Silicon app, setup scripts, the project catalog, the skeleton for new projects, the PDK archives | admins (others propose changes by pull request) |
+| **Forge-Silicon-Design-Master** (this one) | the `forge` command, the Forge Silicon Design Hub, setup scripts, the project catalog, the skeleton for new projects, the PDK archives | admins (others propose changes by pull request) |
 | **a project** (`Forge-NU/<project>`) | design data only: `forge.conf`, `analog/`, `digital/`, `integration/`, `docs/` | the project's members, straight to `main` |
 
 You install the master once ([getting-started.md](getting-started.md)); it

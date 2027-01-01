@@ -8,7 +8,7 @@
 #              Members' workspaces are named after it: ~/forge-work/NAME.
 #   --dir      the new repository's folder (must not exist, or be empty);
 #              default ~/projects/NAME
-#   --title    shown in the Forge Silicon app; default NAME
+#   --title    shown in the Forge Silicon Design Hub; default NAME
 #   --analog   Virtuoso libraries shared through analog/libs (and analog/claims)
 #   --digital  RTL blocks, filelists and the Genus flow in digital/
 #              With neither flag, both areas are added. integration/ (chip

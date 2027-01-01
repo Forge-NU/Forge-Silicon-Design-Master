@@ -1,9 +1,9 @@
 #!/usr/bin/python3
-# Forge Silicon Hub: one window to start the Cadence tools, browse project
+# Forge Silicon Design Hub: one window to start the Cadence tools, browse project
 # files, edit and share cells, and run the project's tasks, for people who
 # would rather not use a terminal.
 #
-#   forge gui                      (or Activities > "Forge Silicon")
+#   forge gui                      (or Activities > "Forge Silicon Design Hub")
 #   python3 forge/gui/hub.py --selftest --shots DIR
 #
 # The Hub never runs Git or Cadence tools itself: every action is a "forge"
@@ -25,9 +25,10 @@ import gi
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
 gi.require_version('Vte', '2.91')
-from gi.repository import Gdk, Gio, GLib, Gtk, Pango, Vte  # noqa: E402
+gi.require_version('GdkPixbuf', '2.0')
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango, Vte  # noqa: E402
 
-APP_TITLE = 'Forge Silicon Hub'
+APP_TITLE = 'Forge Silicon Design Hub'
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORGE_HOME = os.path.dirname(HERE)
 MASTER = os.path.dirname(FORGE_HOME)
@@ -54,6 +55,18 @@ CSS = b"""
 .forge-muted { opacity: 0.72; }
 .forge-heading { font-weight: bold; font-size: larger; }
 .forge-panel-header { padding: 2px 6px; }
+/* Header in the Forge NU palette (forgenu.com): plum bar, burnt-orange
+   rule, cream text, orange accent; Jost where installed. */
+headerbar.forge-header { background-image: none; background-color: #422133;
+    color: #FAF9F4; border-bottom: 3px solid #BF5813; box-shadow: none; }
+headerbar.forge-header:backdrop { background-color: #4d2a3d; }
+headerbar.forge-header button { color: #FAF9F4; background-image: none;
+    background-color: transparent; border-color: transparent; box-shadow: none;
+    text-shadow: none; -gtk-icon-shadow: none; }
+headerbar.forge-header button:hover { background-color: rgba(250, 249, 244, 0.16); }
+.forge-brand { font-family: Jost, Cantarell, sans-serif; font-weight: 600;
+    font-size: 13pt; color: #FAF9F4; }
+.forge-brand-sub { color: rgba(250, 249, 244, 0.78); font-size: smaller; }
 """
 
 
@@ -887,7 +900,7 @@ class FilesPage(Page):
             os.makedirs(run, exist_ok=True)
             replay = os.path.join(run, 'hub-open.il')
             with open(replay, 'w') as f:
-                f.write('; written by the Forge Hub to open one cellview at start-up\n'
+                f.write('; written by the Design Hub to open one cellview at start-up\n'
                         'ddsOpenLibManager()\n'
                         'deOpenCellView("%s" "%s" "%s" "" nil "%s")\n'
                         % (s['lib'], s['cell'], view, 'a' if mine else 'r'))
@@ -1576,8 +1589,25 @@ class Hub(Gtk.Window):
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), prov,
                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
-        header = Gtk.HeaderBar(title=APP_TITLE, show_close_button=True)
-        header.set_subtitle('Choose a project on the left')
+        header = Gtk.HeaderBar(show_close_button=True)
+        header.get_style_context().add_class('forge-header')
+        brand = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        brand.set_valign(Gtk.Align.CENTER)
+        name = label('Forge Silicon <span foreground="#FD8D3A">Design Hub</span>',
+                     'forge-brand', markup=True)
+        name.set_halign(Gtk.Align.CENTER)
+        self.subtitle = label('Choose a project on the left', 'forge-brand-sub')
+        self.subtitle.set_halign(Gtk.Align.CENTER)
+        self.subtitle.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
+        brand.pack_start(name, False, False, 0)
+        brand.pack_start(self.subtitle, False, False, 0)
+        header.set_custom_title(brand)
+        if os.path.exists(ICON):
+            try:
+                header.pack_start(Gtk.Image.new_from_pixbuf(
+                    GdkPixbuf.Pixbuf.new_from_file_at_size(ICON, 24, 24)))
+            except GLib.Error:
+                pass
         self.header = header
         self.set_titlebar(header)
 
@@ -1841,9 +1871,9 @@ class Hub(Gtk.Window):
             home = os.path.expanduser('~')
             if where.startswith(home + os.sep):
                 where = '~' + where[len(home):]
-            self.header.set_subtitle('%s   (%s)' % (p.get('title') or p.get('project'), where))
+            self.subtitle.set_text('%s   (%s)' % (p.get('title') or p.get('project'), where))
         else:
-            self.header.set_subtitle('Choose a project on the left')
+            self.subtitle.set_text('Choose a project on the left')
         areas = (p or {}).get('areas') or []
         self.cells_page.set_visible(p is None or 'analog' in areas)
         for pg in self.pages:
@@ -2331,7 +2361,7 @@ def main(argv):
         shots = argv[argv.index('--shots') + 1] if '--shots' in argv else \
             os.path.join(tempfile.gettempdir(), 'forge-hub-shots')
     elif '--help' in argv or '-h' in argv:
-        print(__doc__ or 'forge gui: the Forge Silicon Hub')
+        print(__doc__ or 'forge gui: the Forge Silicon Design Hub')
         return 0
     if Gdk.Display.get_default() is None:
         sys.stderr.write('forge: the Hub needs a graphical desktop session (no display).\n')

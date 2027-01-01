@@ -24,10 +24,10 @@ On a COE VLAB Rocky Linux 8 desktop:
    curl -fsSL https://raw.githubusercontent.com/Forge-NU/Forge-Silicon-Design-Master/main/install.sh | bash
    ```
 
-2. Open **Activities**, search for **Forge Silicon**, press **Join a
+2. Open **Activities**, search for **Forge Silicon Design Hub**, press **Join a
    project...** and pick `@NAME@`. Or, in a terminal: `forge join @NAME@`.
 
-After that you can work without the terminal: the Forge Silicon app starts
+After that you can work without the terminal: the Forge Silicon Design Hub starts
 this project's tools (Launch tab), runs its common tasks (Tasks tab) and
 shares your work (Cells and Sync tabs). In a terminal, the same things are:
 
@@ -46,5 +46,5 @@ Settings shared by the team are in `forge.conf`; your own go in
 - [Getting started](https://github.com/Forge-NU/Forge-Silicon-Design-Master/blob/main/docs/getting-started.md)
 - [Working together](https://github.com/Forge-NU/Forge-Silicon-Design-Master/blob/main/docs/working-together.md): claiming cells, Get latest,
   Share my work, conflicts
-- [The Forge Silicon app](https://github.com/Forge-NU/Forge-Silicon-Design-Master/blob/main/docs/hub.md)
+- [The Forge Silicon Design Hub](https://github.com/Forge-NU/Forge-Silicon-Design-Master/blob/main/docs/hub.md)
 - [Where things go](https://github.com/Forge-NU/Forge-Silicon-Design-Master/blob/main/docs/layout.md)

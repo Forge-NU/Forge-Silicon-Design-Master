@@ -6,7 +6,7 @@
 #
 # That clones Forge-Silicon-Design-Master into
 # ~/.local/share/forge-silicon/master (or updates it, if already there) and
-# runs "forge install" from it: the "forge" command, the Forge Silicon app in
+# runs "forge install" from it: the "forge" command, the Forge Silicon Design Hub in
 # Activities, and the private libraries the Cadence tools need.
 #
 # Admins working on a clone of the master: "bash install.sh" from that clone
